@@ -23,6 +23,30 @@ These are attributes that can be used both with structs and enums
 
 ## Struct field attributes
 
+### `#[ts(inline)]`
+
+### `#[ts(flatten)]`
+
+### `#[ts(as = "...")]`
+
+### `#[ts(type = "...")]`
+
+### `#[ts(optional)]`
+
+### `#[ts(optional = nullable)]`
+
+### `#[ts(skip)]`
+
+### `#[ts(rename = "...")]`
+
 ## Enum attributes
 
 ## Enum variant attributes
+
+### `#[ts(inline)]`
+
+### `#[ts(skip)]`
+
+### `#[ts(rename = "...")]`
+
+### `#[ts(rename_all = "...")]`
