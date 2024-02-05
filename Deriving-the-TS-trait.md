@@ -32,8 +32,6 @@ file (even without an extension).
 
 ### `#[ts(rename_all = "...")]`
 
-## Struct attributes
-
 ## Struct field attributes
 
 ### `#[ts(inline)]`
@@ -51,8 +49,6 @@ file (even without an extension).
 ### `#[ts(skip)]`
 
 ### `#[ts(rename = "...")]`
-
-## Enum attributes
 
 ## Enum variant attributes
 
