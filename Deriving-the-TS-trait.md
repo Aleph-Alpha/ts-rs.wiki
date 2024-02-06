@@ -19,6 +19,15 @@ containing the TypeScript declaration for your type
 Allows you to change where your TypeScript file will be generated (default is
 `./bindings/TypeName.ts`).
 
+**Usage:**
+```rs
+#[derive(ts_rs::TS)]
+#[ts(export)]
+struct MyStruct {
+    foo: String
+}
+```
+
 This must be either:
  - An absolute path
  - A path relative to your crate's `Cargo.toml`
@@ -28,9 +37,58 @@ character, in which case a file called `TypeName.ts` will be created
 within the given directory, otherwise the path will be treated as a
 file (even without an extension).
 
+**Usage:**
+```rs
+#[derive(ts_rs::TS)]
+#[ts(export, export_to = "../ts_project/bindings/")] // Note that #[ts(export)] is still required
+struct MyStruct {
+    foo: String
+}
+```
+
 ### `#[ts(rename = "...")]`
+Changes the name of your type's TypeScript representation.
+
+If the feature flag `serde-compat` is enabled (default), using
+`#[serde(rename = "...")]` will have the same effect.
+
+**Usage:**
+```rs
+#[derive(ts_rs::TS)]
+#[ts(export, rename = "MyType")]
+struct MyStruct {
+    foo: String
+}
+```
+
+Generates:
+```ts
+export type MyType = { foo: string, }
+```
 
 ### `#[ts(rename_all = "...")]`
+Renames all the fields in your struct or variants in your enum to
+use a given inflection.
+
+Accepted values are `lowercase`, `snake_case`, `kebab-case`, `UPPERCASE`,
+`camelCase`, `PascalCase` and `SCREAMING_SNAKE_CASE`.
+
+If the feature flag `serde-compat` is enabled (default), using
+`#[serde(rename_all = "...")]` will have the same effect.
+
+**Usage:**
+```rs
+#[derive(ts_rs::TS)]
+#[ts(export, rename_all = "camelCase")]
+struct MyStruct {
+    foo_bar: String
+}
+```
+
+Generates:
+```ts
+export type MyStruct = { fooBar: string, }
+```
 
 ## Struct field attributes
 
