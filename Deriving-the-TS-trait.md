@@ -13,7 +13,8 @@ These are attributes that can be used both with structs and enums
 
 ### `#[ts(export)]`
 This attribute causes the generation of a test which will create a ts file
-containing the TypeScript declaration for your type
+containing the TypeScript declaration for your type, as well as any types
+it depends on (as long as they implement `TS`)
 
 ### `#[ts(export_to = "...")]`
 Allows you to change where your TypeScript file will be generated (default is
