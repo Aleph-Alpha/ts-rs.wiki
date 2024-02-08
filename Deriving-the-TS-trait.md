@@ -109,6 +109,16 @@ export type MyStruct = { fooBar: string, }
 
 ### `#[ts(rename = "...")]`
 
+## Enum attibutes
+
+### `#[ts(rename_all_fields)]`
+
+### `#[ts(tag = "...")]`
+
+### `#[ts(tag = "...", content = "...")]`
+
+### `#[ts(untagged)]`
+
 ## Enum variant attributes
 
 ### `#[ts(inline)]`
