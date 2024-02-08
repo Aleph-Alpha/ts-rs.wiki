@@ -112,6 +112,11 @@ export type MyStruct = { fooBar: string, }
 ## Enum attibutes
 
 ### `#[ts(rename_all_fields)]`
+Equivalent to adding [`#[ts(rename_all = "..."]`](https://github.com/Aleph-Alpha/ts-rs/wiki/Deriving-the-TS-trait#tsrename_all---1)
+to every variant.
+
+Accepted values are `lowercase`, `snake_case`, `kebab-case`, `UPPERCASE`,
+`camelCase`, `PascalCase` and `SCREAMING_SNAKE_CASE`.
 
 ### `#[ts(tag = "...")]`
 
