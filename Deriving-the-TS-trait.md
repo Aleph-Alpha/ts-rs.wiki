@@ -17,8 +17,8 @@ containing the TypeScript declaration for your type, as well as any types
 it depends on (as long as they implement `TS`)
 
 ### `#[ts(export_to = "...")]`
-Allows you to change where your TypeScript file will be generated (default is
-`./bindings/TypeName.ts`).
+Allows you to change where your TypeScript file will be generated.
+The default is `./bindings/TypeName.ts`, this path is relative to `Cargo.toml`.
 
 **Usage:**
 ```rs
@@ -46,6 +46,29 @@ struct MyStruct {
     foo: String
 }
 ```
+
+If you see yourself using `#[ts_export = "..."]` with the same directory
+for a lot (or even all) your types, there is a more convenient way to do
+this.
+
+Create a directory at the root of your project (the directory that contains
+`Cargo.toml`) called `.cargo`. Inside the `.cargo` directory, create a file
+called `config.toml` and type the following:
+```toml
+[env]
+TS_RS_EXPORT_DIR = { value = "...", relative = true }
+```
+Where `value` is a path to a directory (i.e. it must end with a slash `/`)
+relative to your `Cargo.toml` file.
+
+Now, using `#[ts(export)]` without `#[ts(export_to = "...")]` will result
+in exporting to the directory defined in your `config.toml` file.
+
+Note that if you use `#[ts(export_to = "...")]` with this config, the path
+given to `TS_RS_EXPORT_DIR` will be concatenated with the path given to
+`export_to` as if they were strings, so using `../foo/bar/` in `export_to`
+will cause problems, due to a currently unresolved issue with parent
+components in the middle of paths.
 
 ### `#[ts(rename = "...")]`
 Changes the name of your type's TypeScript representation.
