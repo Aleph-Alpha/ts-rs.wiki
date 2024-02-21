@@ -298,7 +298,12 @@ enum Message {
 
 Geneates
 ```ts
-export type Message = { "type": "Request", method: string, params: Record<string, string>, } | { "type": "Response", status: number, };
+// Note: this code snipped has been formatted manually to facilitate readability
+// The exported code is not guaranteed to match this formatting, even with the
+// "format" feature flag
+export type Message =
+    | { "type": "Request", method: string, params: Record<string, string>, }
+    | { "type": "Response", status: number, };
 ```
 
 ### `#[ts(tag = "...", content = "...")]`
