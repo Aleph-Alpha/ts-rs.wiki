@@ -52,12 +52,49 @@ implement `TS` but not `chrono::NaiveDateTime`!) as well as write the appropriat
 tests.
 
 ### chrono-impl
+
+These types will be converted to a TypeScript `string`
+ - `NaiveDateTime`
+ - `NaiveDate`
+ - `NaiveTime`
+ - `Month`
+ - `Weekday`
+ - `Duration`
+ - `DateTime<T: chrono::TimeZone + ts_rs::TS + 'static>`
+ - `Date<T: chrono::TimeZone + ts_rs::TS + 'static>`
+
+These types don't actually generate any TypeScript code,
+but they need to implement `TS` to support `Date` and `DateTime`
+ - `Utc`
+ - `Local`
+ - `FixedOffset`
+
 ### bigdecimal-impl
+`bigdecimal::BigDecimal` will be converted into `string`
+
 ### uuid-impl
+`uuid::Uuid` will be converted into `string`
+
 ### bson-uuid-impl
+`bson::Uuid` will be converted into `string`
+
 ### bytes-impl
+`bytes::Bytes` and `bytes::BytesMut` will be converted into
+`Array<number>`
+
 ### url-impl
+`url::Url` will be converted into `string`
+
 ### indexmap-impl
+`indexmap::IndexSet<T: TS>` will be converted into `Array<T>`
+`indexmap::IndexMap<K: TS, V: TS>` will be converted into `Record<K, V>`
+
 ### ordered-float-impl
+`ordered_float::OrderedFloat<f32>` and `ordered_float::OrderedFloat<f64>`
+will be converted into `number`
+
 ### heapless-impl
+`heapless::Vec<T: TS, const N: usize>` will be converted into `Array<T>`
+
 ### semver-impl
+`semver::Version` will be converted into `string`
