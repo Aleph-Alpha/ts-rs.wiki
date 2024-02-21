@@ -196,6 +196,11 @@ export type Message =
     | { "Response": { id: string, status: number, } };
 ```
 
+This behavior can be changed with the attributes `#[ts(tag = "...")]`,
+`#[ts(tag = "...", content = "...")]` and `#[ts(untagged)]`. Like other
+attributes, when the `serde-compat` feature is enabled, using the serde
+version of these will also apply the behavior described below
+
 ### `#[ts(tag = "...")]`
 Generates TS types for a serde internally tagged enum (TS calls these "discriminated unions")
 
