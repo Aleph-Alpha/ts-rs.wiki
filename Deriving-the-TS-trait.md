@@ -121,8 +121,91 @@ export type MyStruct = { fooBar: string, };
 ### `#[ts(flatten)]`
 
 ### `#[ts(as = "...")]`
+Say you are using a crate called `foo` that has the
+following struct:
+```rs
+// foo/lib.rs
+pub Foo {
+    bar: u32
+}
+```
+
+In your code, you wish to have something like:
+```rs
+#[derive(TS)]
+struct MyCoolStruct {
+    my_field: foo::Foo, // Compiler error: foo::Foo doesn't implement `TS`
+}
+```
+
+When you are using a type from an external crate that
+does not implement `TS`, it becomes impossible to use
+this type normally as the type for a struct field, since
+you cannot implement it yourself due to the orphan rule.
+
+`#[ts(as = "...")]` helps you solve that problem.
+
+You will need to create a duplicate of `foo::Foo` with
+the same fields, which derives `TS`, then use
+`#[ts(as = "...")]` to point to that struct:
+```rs
+#[derive(TS)]
+pub FooDef {
+    bar: u32,
+}
+
+#[derive(TS)]
+struct MyCoolStruct {
+    #[ts(as = "FooDef")]
+    my_field: foo::Foo,
+}
+```
+
+Now, to generate the TypeScript code, `ts_rs` will
+use `FooDef` instead of `Foo`, avoiding the compiler
+error.
 
 ### `#[ts(type = "...")]`
+Manually override the type emitted in the TypeScript
+code. This is generally not recommended unless you
+have no other option.
+
+This also avoids the issue that `#[ts(as = "...")]`
+solves, but at the cost of handwriting the TS type in a
+string, potentially introducing TS syntax errors.
+
+```rs
+// foo/lib.rs
+pub Foo {
+    bar: u32
+}
+```
+
+```rs
+#[derive(TS)]
+struct MyCoolStruct {
+    #[ts(type = "{ bar: number }")]
+    my_field: foo::Foo,
+
+    #[ts(type = "string")]
+    other_field: u32,
+
+    #[ts(type = "{ bar; number }")]
+                   // ^ This should be a colon
+    uh_oh: foo::Foo,
+}
+```
+
+This will generate:
+```ts
+export type MyCoolStruct = {
+    my_field: { bar: number };
+    other_field: string;
+    uh_oh: { bar; number };
+             // ^ The contents of `#[ts(type = "...")]` are copied
+             //   verbatim, so the syntax error is carried over
+};
+```
 
 ### `#[ts(optional)]`
 Adds the optional modifier (`?`) to the TS type, allowing a field to be `undefined` or missing
