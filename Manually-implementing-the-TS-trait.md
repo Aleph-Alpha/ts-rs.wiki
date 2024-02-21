@@ -2,7 +2,7 @@
 
 ## name
 
-## name_with_type_args
+## name_with_type_args (Will be removed by #233)
 
 ## decl
 
