@@ -209,6 +209,8 @@ export type MyCoolStruct = {
 
 ### `#[ts(optional)]`
 Adds the optional modifier (`?`) to the TS type, allowing a field to be `undefined` or missing
+
+**Usage:**
 ```rs
 #[derive(TS)]
 #[ts(export)]
@@ -224,7 +226,9 @@ export type Foo = { bar?: number, };
 ```
 
 ### `#[ts(optional = nullable)]`
-Adds both the optional modifier and `| null` to the type
+Adds both the optional modifier and `| null` to the type.
+
+**Usage:**
 ```rs
 #[derive(TS)]
 #[ts(export)]
@@ -240,7 +244,12 @@ export type Foo = { bar?: number | null, };
 ```
 
 ### `#[ts(skip)]`
-Avoids generating TS definitions for a field
+Avoids generating TS definitions for a field.
+
+If the feature flag `serde-compat` is enabled (default), using
+`#[serde(skip)]` will have the same effect.
+
+**Usage:**
 ```rs
 #[derive(TS)]
 #[ts(export)]
@@ -257,6 +266,10 @@ export type Foo = { baz: string, };
 ```
 
 ### `#[ts(rename = "...")]`
+Changes the name of the field in the type's TS representation.
+
+If the feature flag `serde-compat` is enabled (default), using
+`#[serde(rename = "...")]` will have the same effect.
 
 ## Enum attibutes
 By default, enum type definitions will match serde's externally tagged enums, which means
@@ -282,11 +295,15 @@ export type Message =
 This behavior can be changed with the attributes `#[ts(tag = "...")]`,
 `#[ts(tag = "...", content = "...")]` and `#[ts(untagged)]`. Like other
 attributes, when the `serde-compat` feature is enabled, using the serde
-version of these will also apply the behavior described below
+version of these will also apply the behavior described below.
 
 ### `#[ts(tag = "...")]`
-Generates TS types for a serde internally tagged enum (TS calls these "discriminated unions")
+Generates TS types for a serde internally tagged enum (TS calls these "discriminated unions").
 
+If the feature flag `serde-compat` is enabled (default), using
+`#[serde(tag = "...")]` will have the same effect.
+
+**Usage:**
 ```rs
 #[derive(TS)]
 #[ts(tag = "type")]
@@ -307,8 +324,12 @@ export type Message =
 ```
 
 ### `#[ts(tag = "...", content = "...")]`
-Generates TS types for a serde adjacently tagged enum
+Generates TS types for a serde adjacently tagged enum.
 
+If the feature flag `serde-compat` is enabled (default), using
+`#[serde(tag = "...", content = "...")]` will have the same effect.
+
+**Usage:**
 ```rs
 #[derive(TS)]
 #[ts(tag = "t", content = "c")]
@@ -324,8 +345,12 @@ export type Block = { "t": "Para", "c": Array<string>, } | { "t": "Str", "c": st
 ```
 
 ### `#[ts(untagged)]`
-Generates TS types for a serde untagged enum
+Generates TS types for a serde untagged enum.
 
+If the feature flag `serde-compat` is enabled (default), using
+`#[serde(untagged)]` will have the same effect.
+
+**Usage:**
 ```rs
 #[derive(TS)]
 #[ts(untagged)]
@@ -340,12 +365,15 @@ Geneates
 export type Message = { id: string, method: string, params: Record<string, string>, } | { id: string, status: number, };
 ```
 
-### `#[ts(rename_all_fields)]`
+### `#[ts(rename_all_fields = "...")]`
 Equivalent to adding [`#[ts(rename_all = "..."]`](https://github.com/Aleph-Alpha/ts-rs/wiki/Deriving-the-TS-trait#tsrename_all---1)
 to every variant.
 
 Accepted values are `lowercase`, `snake_case`, `kebab-case`, `UPPERCASE`,
 `camelCase`, `PascalCase` and `SCREAMING_SNAKE_CASE`.
+
+If the feature flag `serde-compat` is enabled (default), using
+`#[serde(rename_all_fields = "...")]` will have the same effect.
 
 **Usage:**
 ```rs
@@ -372,7 +400,13 @@ export type Message =
 ### `#[ts(inline)]`
 
 ### `#[ts(skip)]`
-Avoids generating TS definitions for a variant
+Avoids generating TS definitions for a variant.
+
+
+If the feature flag `serde-compat` is enabled (default), using
+`#[serde(skip)]` will have the same effect.
+
+**Usage:**
 ```rs
 #[derive(TS)]
 #[ts(export)]
@@ -449,4 +483,34 @@ Generates:
 export type Message =
     | { "Request": { ID: string, METHOD: string, PARAMS: Record<string, string> } }
     | { "Response": { id: string, status: number } };
+```
+
+### `#[ts(untagged)]`
+Allows specific enum variants to be treated as untagged, regardless
+of the enums `#[ts(tag = "...")]` or `#[ts(tag = "...", content = "...")]`
+attribute.
+
+If the feature flag `serde-compat` is enabled (default), using
+`#[serde(untagged)]` will have the same effect.
+
+**Usage:**
+```rs
+#[derive(TS)]
+#[ts(export)]
+enum Message {
+    Request { id: String, method: String, params: HashMap<String, String> },
+
+    #[ts(untagged)]
+    Response { id: String, status: u8 },
+}
+```
+
+Generates:
+```ts
+// Note: this code snipped has been formatted manually to facilitate readability
+// The exported code is not guaranteed to match this formatting, even with the
+// "format" feature flag
+export type Message =
+    | { "Request": { id: string, method: string, params: Record<string, string> } }
+    | { id: string, status: number };
 ```
