@@ -87,7 +87,7 @@ struct MyStruct {
 
 Generates:
 ```ts
-export type MyType = { foo: string, }
+export type MyType = { foo: string, };
 ```
 
 ### `#[ts(rename_all = "...")]`
@@ -111,7 +111,7 @@ struct MyStruct {
 
 Generates:
 ```ts
-export type MyStruct = { fooBar: string, }
+export type MyStruct = { fooBar: string, };
 ```
 
 ## Struct field attributes
@@ -125,14 +125,127 @@ export type MyStruct = { fooBar: string, }
 ### `#[ts(type = "...")]`
 
 ### `#[ts(optional)]`
+Adds the optional modifier (`?`) to the TS type, allowing a field to be `undefined` or missing
+```rs
+#[derive(TS)]
+#[ts(export)]
+struct Foo {
+    #[ts(optional)]
+    bar: u32,
+}
+```
+
+Generates
+```ts
+export type Foo = { bar?: number, };
+```
 
 ### `#[ts(optional = nullable)]`
+Adds both the optional modifier and `| null` to the type
+```rs
+#[derive(TS)]
+#[ts(export)]
+struct Foo {
+    #[ts(optional = nullable)]
+    bar: u32,
+}
+```
+
+Generates
+```ts
+export type Foo = { bar?: number | null, };
+```
 
 ### `#[ts(skip)]`
+Avoids generating TS definitions to a field or variant
+```rs
+#[derive(TS)]
+#[ts(export)]
+struct Foo {
+    #[ts(skip)]
+    bar: u32,
+    baz: String,
+}
+```
+
+Generates
+```ts
+export type Foo = { baz: string, };
+```
 
 ### `#[ts(rename = "...")]`
 
 ## Enum attibutes
+By default, enum type definitions will match serde's externally tagged enums, which means
+```rs
+#[derive(TS)]
+#[ts(export)]
+enum Message {
+    Request { id: String, method: String, params: HashMap<String, String> },
+    Response { id: String, status: u8 },
+}
+```
+
+Generates:
+```ts
+// Note: this code snipped has been formatted manually to facilitate readability
+// The exported code is not guaranteed to match this formatting, even with the
+// "format" feature flag
+export type Message =
+    | { "Request": { id: string, method: string, params: Record<string, string>, } }
+    | { "Response": { id: string, status: number, } };
+```
+
+### `#[ts(tag = "...")]`
+Generates TS types for a serde internally tagged enum (TS calls these "discriminated unions")
+
+```rs
+#[derive(TS)]
+#[ts(tag = "type")]
+enum Message {
+    Request { id: String, method: String, params: HashMap<String, String> },
+    Response { id: String, status: u8 },
+}
+```
+
+Geneates
+```ts
+export type Message = { "type": "Request", method: string, params: Record<string, string>, } | { "type": "Response", status: number, };
+```
+
+### `#[ts(tag = "...", content = "...")]`
+Generates TS types for a serde adjacently tagged enum
+
+```rs
+#[derive(TS)]
+#[ts(tag = "t", content = "c")]
+enum Block {
+    Para(Vec<String>),
+    Str(String),
+}
+```
+
+Geneates
+```ts
+export type Block = { "t": "Para", "c": Array<string>, } | { "t": "Str", "c": string, };
+```
+
+### `#[ts(untagged)]`
+Generates TS types for a serde untagged enum
+
+```rs
+#[derive(TS)]
+#[ts(untagged)]
+enum Message {
+    Request { id: String, method: String, params: HashMap<String, String> },
+    Response { id: String, status: u8 },
+}
+```
+
+Geneates
+```ts
+export type Message = { id: string, method: string, params: Record<string, string>, } | { id: string, status: number, };
+```
 
 ### `#[ts(rename_all_fields)]`
 Equivalent to adding [`#[ts(rename_all = "..."]`](https://github.com/Aleph-Alpha/ts-rs/wiki/Deriving-the-TS-trait#tsrename_all---1)
@@ -140,12 +253,6 @@ to every variant.
 
 Accepted values are `lowercase`, `snake_case`, `kebab-case`, `UPPERCASE`,
 `camelCase`, `PascalCase` and `SCREAMING_SNAKE_CASE`.
-
-### `#[ts(tag = "...")]`
-
-### `#[ts(tag = "...", content = "...")]`
-
-### `#[ts(untagged)]`
 
 ## Enum variant attributes
 
