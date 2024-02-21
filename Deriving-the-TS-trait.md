@@ -240,7 +240,7 @@ export type Foo = { bar?: number | null, };
 ```
 
 ### `#[ts(skip)]`
-Avoids generating TS definitions to a field or variant
+Avoids generating TS definitions for a field
 ```rs
 #[derive(TS)]
 #[ts(export)]
@@ -347,12 +347,106 @@ to every variant.
 Accepted values are `lowercase`, `snake_case`, `kebab-case`, `UPPERCASE`,
 `camelCase`, `PascalCase` and `SCREAMING_SNAKE_CASE`.
 
+**Usage:**
+```rs
+#[derive(TS)]
+#[ts(export, rename_all_fields = "UPPERCASE")]
+enum Message {
+    Request { id: String, method: String, params: HashMap<String, String> },
+    Response { id: String, status: u8 },
+}
+```
+
+Generates:
+```ts
+// Note: this code snipped has been formatted manually to facilitate readability
+// The exported code is not guaranteed to match this formatting, even with the
+// "format" feature flag
+export type Message =
+    | { "Request": { ID: string, METHOD: string, PARAMS: Record<string, string> } }
+    | { "Response": { ID: string, STATUS: number } };
+```
+
 ## Enum variant attributes
 
 ### `#[ts(inline)]`
 
 ### `#[ts(skip)]`
+Avoids generating TS definitions for a variant
+```rs
+#[derive(TS)]
+#[ts(export)]
+enum Message {
+    #[ts(skip)]
+    Request { id: String, method: String, params: HashMap<String, String> },
+    Response { id: String, status: u8 },
+}
+```
+
+Generates:
+```ts
+// Note: this code snipped has been formatted manually to facilitate readability
+// The exported code is not guaranteed to match this formatting, even with the
+// "format" feature flag
+export type Message = { "Response": { id: string, status: number } };
+```
 
 ### `#[ts(rename = "...")]`
+Changes the name of a variant's tag (has no effect on untagged enums or variants).
+
+If the feature flag `serde-compat` is enabled (default), using
+`#[serde(rename = "...")]` will have the same effect.
+
+**Usage:**
+```rs
+#[derive(TS)]
+#[ts(export)]
+enum Message {
+    #[ts(rename = "req")]
+    Request { id: String, method: String, params: HashMap<String, String> },
+
+    #[ts(rename = "res")]
+    Response { id: String, status: u8 },
+}
+```
+
+Generates:
+```ts
+// Note: this code snipped has been formatted manually to facilitate readability
+// The exported code is not guaranteed to match this formatting, even with the
+// "format" feature flag
+export type Message =
+    | { "req": { id: string, method: string, params: Record<string, string> } }
+    | { "res": { id: string, status: number } };
+```
 
 ### `#[ts(rename_all = "...")]`
+In an enum's struct variant, renames all the fields of the variant to
+use a given inflection.
+
+Accepted values are `lowercase`, `snake_case`, `kebab-case`, `UPPERCASE`,
+`camelCase`, `PascalCase` and `SCREAMING_SNAKE_CASE`.
+
+If the feature flag `serde-compat` is enabled (default), using
+`#[serde(rename_all = "...")]` will have the same effect.
+
+**Usage:**
+```rs
+#[derive(TS)]
+#[ts(export)]
+enum Message {
+    #[ts(rename_all = "UPPERCASE")]
+    Request { id: String, method: String, params: HashMap<String, String> },
+    Response { id: String, status: u8 },
+}
+```
+
+Generates:
+```ts
+// Note: this code snipped has been formatted manually to facilitate readability
+// The exported code is not guaranteed to match this formatting, even with the
+// "format" feature flag
+export type Message =
+    | { "Request": { ID: string, METHOD: string, PARAMS: Record<string, string> } }
+    | { "Response": { id: string, status: number } };
+```
