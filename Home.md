@@ -5,7 +5,7 @@
 </h1>
 
 <p align="center">
-    generate typescript interface/type declarations from rust types
+    Generate TypeScript type declarations from Rust types
 </p>
 
 Hello! This wiki is a work in progress, if you'd like to help out,
