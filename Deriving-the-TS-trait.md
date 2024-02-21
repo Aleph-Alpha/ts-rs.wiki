@@ -271,7 +271,23 @@ Changes the name of the field in the type's TS representation.
 If the feature flag `serde-compat` is enabled (default), using
 `#[serde(rename = "...")]` will have the same effect.
 
+**Usage:**
+```rs
+#[derive(TS)]
+#[ts(export)]
+struct Foo {
+    #[ts(rename = "biz")]
+    bar: u32,
+}
+```
+
+Generates
+```ts
+export type Foo = { biz: number, };
+```
+
 ## Enum attibutes
+
 By default, enum type definitions will match serde's externally tagged enums, which means
 ```rs
 #[derive(TS)]
