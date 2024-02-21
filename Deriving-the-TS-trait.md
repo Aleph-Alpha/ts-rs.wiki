@@ -275,8 +275,8 @@ Generates:
 // The exported code is not guaranteed to match this formatting, even with the
 // "format" feature flag
 export type Message =
-    | { "Request": { id: string, method: string, params: Record<string, string>, } }
-    | { "Response": { id: string, status: number, } };
+    | { "Request": { id: string, method: string, params: Record<string, string> } }
+    | { "Response": { id: string, status: number } };
 ```
 
 This behavior can be changed with the attributes `#[ts(tag = "...")]`,
@@ -302,8 +302,8 @@ Geneates
 // The exported code is not guaranteed to match this formatting, even with the
 // "format" feature flag
 export type Message =
-    | { "type": "Request", method: string, params: Record<string, string>, }
-    | { "type": "Response", status: number, };
+    | { "type": "Request", method: string, params: Record<string, string> }
+    | { "type": "Response", status: number };
 ```
 
 ### `#[ts(tag = "...", content = "...")]`
