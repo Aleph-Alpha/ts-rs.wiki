@@ -119,6 +119,86 @@ export type MyStruct = { fooBar: string, };
 ### `#[ts(inline)]`
 
 ### `#[ts(flatten)]`
+The `#[ts(flatten)]` attribute inlines keys from a field into
+the parent struct.
+
+Any struct, enum or map may be flattened, but beware that you
+should not flatten an externally tagged enum that contains
+non-skipped unit variants, like the following:
+
+```rs
+#[derive(TS)]
+// The absence of #[ts(tag = "...")], #[ts(tag = "...", content = "...")] or #[ts(untagged)]
+// means this enum is externally tagged
+enum MyEnum {
+    Foo, // Unit variant, #[ts(skip)] not used
+    Bar(u32)
+}
+
+#[derive(TS)]
+struct MyStruct {
+    biz: i32,
+
+    #[ts(flatten)] // You should not do this
+    qux: MyEnum
+}
+```
+
+Why? Well, this generates the following TS code:
+```
+export type MyStruct = { biz: number, } & ("Foo" | { "Bar": number })
+```
+
+So in case of the `Foo` variant, your type will be `{ biz: number } & 'Foo'`,
+which doesn't make any sense.
+
+Also note that this is valid (though heavily discouraged) if the flattened
+enum is the only field in your struct, because
+```rs
+#[derive(TS)]
+struct MyStruct {
+    #[ts(flatten)] // You should still not do this, even though the TS is valid
+    qux: MyEnum
+}
+```
+
+Generates:
+```ts
+export type MyStruct = "Foo" | { "Bar": number }
+```
+
+Which is valid TS, but serde will still fail to (de)serialize it
+
+If the feature flag `serde-compat` is enabled (default), using
+`#[serde(flatten)]` will have the same effect.
+
+**Usage:**
+```rs
+#[derive(TS)]
+struct Pagination {
+    limit: u32,
+    offset: u32,
+    total: u32,
+}
+
+#[derive(TS)]
+struct Users {
+    users: Vec<HashMap<String, String>>,
+
+    #[ts(flatten)]
+    pagination: Pagination,
+}
+```
+
+Generates:
+```ts
+export type Users = {
+    users: Array<Record<string, string>>;
+    limit: number;
+    offset: number;
+    total: number;
+};
+```
 
 ### `#[ts(as = "...")]`
 Say you are using a crate called `foo` that has the
