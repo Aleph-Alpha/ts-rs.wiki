@@ -64,12 +64,6 @@ relative to your `Cargo.toml` file.
 Now, using `#[ts(export)]` without `#[ts(export_to = "...")]` will result
 in exporting to the directory defined in your `config.toml` file.
 
-Note that if you use `#[ts(export_to = "...")]` with this config, the path
-given to `TS_RS_EXPORT_DIR` will be concatenated with the path given to
-`export_to` as if they were strings, so using `../foo/bar/` in `export_to`
-will cause problems, due to a currently unresolved issue with parent
-components in the middle of paths.
-
 ### `#[ts(rename = "...")]`
 Changes the name of your type's TypeScript representation.
 
