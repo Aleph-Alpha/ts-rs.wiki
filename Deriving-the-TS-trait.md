@@ -108,6 +108,26 @@ Generates:
 export type MyStruct = { fooBar: string, };
 ```
 
+## Struct attributes
+
+### `#[ts(tag = "...")]`
+
+Add the struct's name (or value of [`#[ts(rename = "...")]`]) as a field with the given key.
+
+**Usage:**
+```rs
+#[derive(ts_rs::TS)]
+#[ts(export, tag = "hello")]
+struct MyStruct {
+    foo_bar: String
+}
+```
+
+Generates:
+```ts
+export type MyStruct = { "hello": "MyStruct", fooBar: string, };
+```
+
 ## Struct field attributes
 
 ### `#[ts(inline)]`
