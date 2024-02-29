@@ -1,3 +1,7 @@
+# Associated types
+
+## WithoutGenerics
+
 # Constants
 
 ## EXPORT_TO
@@ -23,8 +27,6 @@
 ## dependency_types
 
 ## dependencies
-
-## transparent
 
 ## export
 
