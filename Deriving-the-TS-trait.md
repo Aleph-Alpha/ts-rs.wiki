@@ -389,6 +389,8 @@ version of these will also apply the behavior described below.
 
 ### `#[ts(tag = "...")]`
 Generates TS types for a serde internally tagged enum (TS calls these "discriminated unions").
+Beware that this type of enum may not contain newtype or tuple variants, as that will generate
+invalid TypeScript, as well as cause a runtime `panic!` when using serde.
 
 If the feature flag `serde-compat` is enabled (default), using
 `#[serde(tag = "...")]` will have the same effect.
