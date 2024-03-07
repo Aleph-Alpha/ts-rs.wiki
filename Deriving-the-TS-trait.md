@@ -113,7 +113,7 @@ export type MyStruct = { fooBar: string, };
 
 ### `#[ts(tag = "...")]`
 
-Add the struct's name (or value of [`#[ts(rename = "...")]`]) as a field with the given key.
+Add the struct's name (or value of [`#[ts(rename = "...")]`](https://github.com/Aleph-Alpha/ts-rs/wiki/Deriving-the-TS-trait#tsrename--)) as a field with the given key.
 
 **Usage:**
 ```rs
