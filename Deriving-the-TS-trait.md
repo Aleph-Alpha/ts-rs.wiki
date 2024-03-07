@@ -334,7 +334,8 @@ export type MyCoolStruct = {
 ```
 
 ### `#[ts(optional)]`
-Adds the optional modifier (`?`) to the TS type, allowing a field to be `undefined` or missing
+May be applied on a struct field of type `Option<T>`. By default, such a field would turn into `t: T | null`.
+If `#[ts(optional)]` is present, `t?: T` is generated instead.
 
 **Usage:**
 ```rs
@@ -342,7 +343,7 @@ Adds the optional modifier (`?`) to the TS type, allowing a field to be `undefin
 #[ts(export)]
 struct Foo {
     #[ts(optional)]
-    bar: u32,
+    bar: Option<u32>,
 }
 ```
 
@@ -352,7 +353,8 @@ export type Foo = { bar?: number, };
 ```
 
 ### `#[ts(optional = nullable)]`
-Adds both the optional modifier and `| null` to the type.
+May be applied on a struct field of type `Option<T>`. By default, such a field would turn into `t: T | null`.
+If `#[ts(optional = nullable)]` is present, `t?: T | null` is generated.
 
 **Usage:**
 ```rs
@@ -360,7 +362,7 @@ Adds both the optional modifier and `| null` to the type.
 #[ts(export)]
 struct Foo {
     #[ts(optional = nullable)]
-    bar: u32,
+    bar: Option<u32>,
 }
 ```
 
