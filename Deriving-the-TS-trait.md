@@ -62,7 +62,8 @@ Where `value` is a path to a directory (i.e. it must end with a slash `/`)
 relative to your `Cargo.toml` file.
 
 Now, using `#[ts(export)]` without `#[ts(export_to = "...")]` will result
-in exporting to the directory defined in your `config.toml` file.
+in exporting to the directory defined in your `config.toml` file and if you
+use `#[ts(export_to = "...")]`, its path will be relative to that directory.
 
 ### `#[ts(rename = "...")]`
 Changes the name of your type's TypeScript representation.
