@@ -132,6 +132,37 @@ export type MyStruct = { "hello": "MyStruct", fooBar: string, };
 ## Struct field attributes
 
 ### `#[ts(inline)]`
+Inlines the type of this field, replacing its name with its definition. 
+
+**Usage:**
+```rs
+#[derive(TS)]
+struct Pagination {
+    limit: u32,
+    offset: u32,
+    total: u32,
+}
+
+#[derive(TS)]
+struct Users {
+    users: Vec<HashMap<String, String>>,
+
+    #[ts(inline)]
+    pagination: Pagination,
+}
+```
+
+Generates:
+```ts
+export type Users = {
+    users: Array<Record<string, string>>;
+    pagination: {
+        limit: number;
+        offset: number;
+        total: number;
+    };
+};
+```
 
 ### `#[ts(flatten)]`
 The `#[ts(flatten)]` attribute inlines keys from a field into
