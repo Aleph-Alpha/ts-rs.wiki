@@ -1,5 +1,3 @@
-# FAQ
-
 ## What do I do if a type does not implement `TS`?
 First, check if there's a cargo feature to enable support for the type in the [README](https://github.com/Aleph-Alpha/ts-rs).  
 
