@@ -29,7 +29,7 @@ We recommend that you namespace your types using `#[ts(export_to = "my_library/"
 
 ## Can *ts-rs* handle associated types?
 **Yes!**  
-However, *TypeScript* has no concept of associated types. Therefore, *ts-rs** **cannot** generate a generic *TypeScript*
+However, *TypeScript* has no concept of associated types. Therefore, *ts-rs* **cannot** generate a generic *TypeScript*
 definition for types containing associated types.
 
 To work around this, *ts-rs* can generate a non-generic ("concrete") type instead.  
