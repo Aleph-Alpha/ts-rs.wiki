@@ -1,1 +1,1 @@
-Test
+# [FAQ](https://github.com/Aleph-Alpha/ts-rs/wiki/FAQ)
