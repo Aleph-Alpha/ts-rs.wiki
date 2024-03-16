@@ -1,1 +1,1 @@
-# [FAQ](https://github.com/Aleph-Alpha/ts-rs/wiki/FAQ)
+1. [FAQ](https://github.com/Aleph-Alpha/ts-rs/wiki/FAQ)
